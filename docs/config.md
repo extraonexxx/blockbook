@@ -195,6 +195,19 @@ Good examples of coin configuration are
     * `package_maintainer` – Full name of package maintainer.
     * `package_maintainer_email` – E-mail of package maintainer.
 
+**External explorer URLs.** The Bitcoin configuration leaves
+`blockbook.explorer_url` empty to use the built-in explorer. If Blockbook
+runs at the site root and you set the URL to `https://example.org/btc`,
+`/tx/ID` redirects to `https://example.org/btc/tx/ID`. The same rule applies
+to `/address/ADDRESS`. Blockbook still serves the `/api/v2/tx/` and
+`/api/v2/address/` endpoints.
+
+For Bitcoin mainnet, look for both **Address** and **Transaction Hash**
+under **Search Capabilities** in the
+[Chain.Love](https://bitcoin.chain.love/toolbox/explorers) explorer directory.
+Test both paths with public examples before changing the setting. An explorer
+can support transaction searches but use `/transaction/` instead of `/tx/`.
+
 ### Go template evaluation note
 
 We use *text/template* package to generate package definitions and configuration files. Some options in coin definition
